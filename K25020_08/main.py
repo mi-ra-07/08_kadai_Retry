@@ -50,8 +50,6 @@ def janken_play():
             cpu = "paper"
         elif hand == "paper":
             cpu = "rock"
-        elif hand == "paper":
-            cpu = "rock"
     else:
         pass
     
@@ -121,7 +119,7 @@ def uranai_play():
         absol = abs(today_int - birth_int)
         result_num = (absol * len(name)) % 5
         uranai_result = result_table[result_num]
-        result_message, luck = get_message(uranai_result)
+        luck, result_message = get_message(uranai_result)
 
     return render_template('uranai_play.html',
                            result_message=result_message,
@@ -152,7 +150,9 @@ def get_message(score):
         message = "今日は何をしてもうまくいきそう！"
         return luck,message
     else:
-        return "占えませんでした"
+        luck = ""
+        message = "占えませんでした"
+        return luck,message
                            
 
 if __name__ == '__main__':
