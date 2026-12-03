@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <h1>今日の運勢は...</h1>
+    <section>
+      <figure>
+        <figcaption class="luck {% if luck == "大吉" %}luck-red{% else %}luck-black{% endif %}">{{ luck }}</figcaption>
+      </figure>
+      <figure>
+        <figurecaption class = result-message>{{ result_message }}</figurecaption>
+      </figure>
+    </section>
+    <button type="button" onclick="window.history.back(); return false;">戻る</button>
+  </main>
+</body>
+</html>
