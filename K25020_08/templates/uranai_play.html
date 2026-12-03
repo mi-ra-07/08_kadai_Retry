@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
+</head>
+<body>
+  <main>
+    <h1>今日の運勢は...</h1>
+    <section>
+      <figure>
+        <figcaption>{{ luck }}</figcaption>
+      </figure>
+      <figure>
+         {{ result_message }}
+      </figure>
+    </section>
+    <button type="button" onclick="window.history.back(); return false;">戻る</button>
+  </main>
+</body>
+</html>
